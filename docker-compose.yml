@@ -1,0 +1,13 @@
+services:
+  retail-app:
+    build: .
+    container_name: retail-app
+    ports: ["4000:4000"]
+    environment:
+      PORT: "4000"
+      DATABASE_PATH: /data/retail.db
+      MAX_UPLOAD_MB: "5"
+    volumes: ["retail-data:/data"]
+    restart: unless-stopped
+volumes:
+  retail-data:
